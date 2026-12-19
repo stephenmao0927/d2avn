@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>D2AVN — Direction-Decoupled Audio-Visual Navigation | ICLR 2027</title>
+  <meta name="description" content="Accepted at ICLR 2027. D2AVN separates target-specific acoustic arrival evidence from navigation preferences for audio-visual navigation in multi-source and reverberant soundscapes.">
+  <meta name="theme-color" content="#e3f2f3">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="D2AVN — Direction-Decoupled Audio-Visual Navigation | ICLR 2027">
+  <meta property="og:description" content="D2AVN uses sound, depth and motion history to navigate toward a target in reverberant rooms. EmPACT Lab, NTU Singapore · ICLR 2027.">
+  <meta property="og:image" content="https://stephenmao0927.github.io/d2avn/assets/social-preview.jpg">
+  <meta property="og:url" content="https://stephenmao0927.github.io/d2avn/">
+  <link rel="canonical" href="https://stephenmao0927.github.io/d2avn/">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="./links.js" defer></script>
+  <script src="./script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#abstract">Skip to abstract</a>
+  <header class="paper-header container" id="top">
+    <h1><span class="project-name">D2AVN:</span> Efficient Direction-Decoupled Audio-Visual Navigation in Multi-Source and Reverberant Soundscapes</h1>
+    <p class="conference">Accepted at <strong>ICLR 2027</strong></p>
+    <div class="authors" aria-label="Paper authors">
+      <a class="author" href="https://github.com/stephenmao0927" target="_blank" rel="noopener noreferrer"><span class="portrait"><img src="./assets/authors/mao-kaimin.webp" alt="Kaimin Mao" width="400" height="514" fetchpriority="high"></span><span class="author-name">Kaimin Mao</span></a>
+      <a class="author" href="https://github.com/Hatins" target="_blank" rel="noopener noreferrer"><span class="portrait"><img src="./assets/authors/zhang-haitian.webp" alt="Haitian Zhang" width="640" height="854" fetchpriority="high"></span><span class="author-name">Haitian Zhang</span></a>
+      <a class="author" href="https://www.linkedin.com/in/mohan%EF%BC%88lester%EF%BC%89-liu-a26a5a286/" target="_blank" rel="noopener noreferrer"><span class="portrait"><img src="./assets/authors/mohan-liu.webp" alt="Mohan Liu" width="640" height="835" fetchpriority="high"></span><span class="author-name">Mohan Liu</span></a>
+      <a class="author" href="https://dr.ntu.edu.sg/entities/person/Lin-Wang" target="_blank" rel="noopener noreferrer"><span class="portrait portrait-addison"><img src="./assets/authors/addison-lin-wang.webp" alt="Addison Lin Wang" width="640" height="886" fetchpriority="high"></span><span class="author-name">Addison Lin Wang</span></a>
+    </div>
+    <p class="affiliation">EmPACT Lab · Nanyang Technological University, Singapore</p>
+    <div class="logos" aria-label="Institution logos"><img src="./assets/ntu-logo.webp" alt="Nanyang Technological University, Singapore" width="700" height="274"><span aria-hidden="true"></span><a class="lab-logo" href="https://empactlab.github.io/EmPACT-Lab/" target="_blank" rel="noopener noreferrer" aria-label="Visit EmPACT Lab"><img src="./assets/empact-logo.webp" alt="EmPACT — Embodied Perception and Interaction Lab at NTU" width="700" height="272"></a></div>
+    <nav class="resource-links" aria-label="Project resources">
+      <a class="resource-link is-pending" data-resource="arxiv" role="link" aria-disabled="true" tabindex="-1" title="Coming soon"><span class="resource-name">arXiv</span><span class="resource-status">Coming soon</span></a>
+      <a class="resource-link" href="https://github.com/stephenmao0927/d2avn" data-resource="github" target="_blank" rel="noopener noreferrer" aria-label="GitHub · website source"><span class="resource-name">GitHub</span><span class="resource-status">Website source</span></a>
+      <a class="resource-link is-pending" data-resource="huggingface" role="link" aria-disabled="true" tabindex="-1" title="Coming soon"><span class="resource-name">Hugging Face</span><span class="resource-status">Coming soon</span></a>
+    </nav>
+    <nav class="section-links" aria-label="Page sections"><a href="#abstract">Abstract</a><a href="#demo">Introduction Video</a><a href="#method">Method</a><a href="#results">Results</a></nav>
+  </header>
+  <main class="container">
+    <section class="paper-section" id="abstract" aria-labelledby="abstract-title">
+      <h2 id="abstract-title">Abstract</h2>
+      <p class="abstract-text">A robot can hear a target even when a wall hides it. In a reverberant room, <strong>the direction a sound arrives from, the bearing of its source, and the best direction to move can all differ</strong>. We introduce <strong>D2AVN</strong>, a framework that separates listening for the target from deciding where to move. Given a text query, <strong>TargetDOA</strong> estimates the distribution of arrival directions for the target sound in a mixture. <strong>DREAM</strong> combines this distribution with local depth and motion history to guide a recurrent policy that uses RGB-D observations.</p>
+      <p class="abstract-text">On our <strong>custom multi-source dataset</strong>, D2AVN achieves a <strong>26.4% success rate with binaural audio</strong>, 11.6 percentage points above MAGNet. With the same binaural input, D2AVN also improves path-weighted success (SPL) by <strong>54.4%</strong> and action-weighted success (SNA) by <strong>98.3%</strong> relative to MAGNet. Our first-order Ambisonics (FOA) configuration achieves a <strong>42.6% success rate</strong>.</p>
+      <figure class="paper-figure teaser-figure"><button type="button" class="figure-button" data-zoom="./assets/teaser.webp" data-caption="D2AVN teaser: target-specific acoustic arrival evidence is adapted with local geometry and history into navigation preferences." aria-label="Enlarge the teaser"><img src="./assets/teaser.webp" width="2382" height="1314" alt="D2AVN teaser. Left: a text query extracts the target arrival distribution from mixed sounds. Center: source bearing, acoustic arrival, and navigation preference differ in a multi-room scene. Right: DREAM uses local geometry and history to adapt similar arrival cues into different navigation preferences."><span class="zoom-hint" aria-hidden="true">View larger</span></button><figcaption>We decouple target-specific acoustic perception from geometry-aware navigation guidance.</figcaption></figure>
+    </section>
+    <section class="paper-section" id="demo" aria-labelledby="demo-title">
+      <h2 id="demo-title">Introduction Video</h2>
+      <div class="video-frame"><video id="demo-video" controls playsinline preload="metadata" poster="./assets/video-poster.jpg" aria-label="D2AVN introduction video: method overview and demonstration"><source src="./assets/overview.mp4" type="video/mp4"><track kind="subtitles" src="./assets/captions-zh.vtt" srclang="zh" label="中文">Your browser does not support video playback.</video></div>
+      <p class="media-caption">Method Overview and Demonstration</p>
+    </section>
+    <section class="paper-section" id="method" aria-labelledby="method-title">
+      <h2 id="method-title">Our Method</h2>
+      <figure class="paper-figure"><button type="button" class="figure-button" data-zoom="./assets/framework.webp" data-caption="D2AVN architecture: TargetDOA, DREAM, and direction-conditioned RGB-D fusion with recurrent action prediction." aria-label="Enlarge the method diagram"><img src="./assets/framework.webp" width="3000" height="1484" alt="Original D2AVN method diagram. Mixed audio and a target-text query enter TargetDOA. DREAM combines the target arrival distribution with depth and pose-aligned history. Navigation preferences then condition RGB-D fusion and a recurrent navigation policy." loading="lazy"><span class="zoom-hint" aria-hidden="true">View larger</span></button></figure>
+      <div class="method-summary">
+        <article class="method-target"><h3><span class="module-name target-color">TargetDOA</span>Target-specific listening</h3><p>We train TargetDOA with target-only audio rendered at the same receiver pose as the mixture. The target’s reflections remain audible. We predict arrival over 24 azimuth bins for FOA and 12 for binaural audio.</p></article>
+        <article class="method-dream"><h3><span class="module-name dream-color">DREAM</span>Navigation-oriented adaptation</h3><p>We align past directional preferences to the agent’s current heading and combine them with arrival evidence and depth. A wall or doorway can change which way the agent should turn, even when the sound arrives from the same direction.</p></article>
+        <article class="method-policy"><h3><span class="module-name policy-color">RGB-D fusion &amp; policy</span>Directional guidance to action</h3><p>We use the resulting preferences to fuse RGB and depth features on an egocentric polar grid. A recurrent policy uses the fused observations and the previous action to move forward, turn left or right, or stop.</p></article>
+      </div>
+    </section>
+    <section class="paper-section" id="results" aria-labelledby="results-title">
+      <h2 id="results-title">Navigation Results</h2>
+      <div class="results-body">
+        <p>We evaluated each system on the same 500 episodes in 10 Matterport3D scenes held out from navigation training. Each episode in our custom dataset contains one target sound and two to seven distractors.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Navigation results by method and audio input">
+          <table aria-describedby="metrics">
+            <thead><tr><th scope="col">Method</th><th scope="col">Audio</th><th scope="col">SR ↑</th><th scope="col">SPL ↑</th><th scope="col">SNA ↑</th><th scope="col">DTG (m) ↓</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">ENMuS³</th><td>Binaural</td><td>12.4%</td><td>0.0655</td><td>0.0361</td><td>11.99</td></tr>
+              <tr><th scope="row">MAGNet</th><td>Binaural</td><td>14.8%</td><td>0.1132</td><td>0.0596</td><td>12.612</td></tr>
+              <tr class="binaural"><th scope="row">D2AVN</th><td>Binaural</td><td>26.4%</td><td>0.1748</td><td>0.1182</td><td>11.380</td></tr>
+            </tbody>
+            <tbody><tr class="foa"><th scope="row">D2AVN</th><td>FOA</td><td>42.6%</td><td>0.22905</td><td>0.15950</td><td>9.464</td></tr></tbody>
+          </table>
+        </div>
+        <p id="metrics" class="metrics">SR measures success rate. SPL and SNA weight success by path length and action count. DTG measures final distance to the goal. The two D2AVN configurations differ in both audio input and training history.</p>
+        <p><strong>What does DREAM contribute?</strong> With FOA, the full model reached the target in 42.6% of episodes. Success fell to 30.2% when we bypassed DREAM at inference and to 31.2% when we trained a policy from scratch without DREAM.</p>
+      </div>
+    </section>
+  </main>
+  <footer class="container"><p>EmPACT Lab · Nanyang Technological University</p></footer>
+  <dialog id="figure-dialog" aria-labelledby="figure-caption"><div class="dialog-header"><p id="figure-caption"></p><button type="button" id="close-figure" aria-label="Close enlarged figure">Close <span aria-hidden="true">×</span></button></div><div class="dialog-content"><img id="enlarged-figure" alt=""></div></dialog>
+</body>
+</html>
