@@ -7,11 +7,11 @@
     link.href = value.trim();
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
+    if (link.classList.contains('is-pending')) link.querySelector('.resource-status').hidden = true;
     link.classList.remove('is-pending');
     link.removeAttribute('aria-disabled');
     link.removeAttribute('tabindex');
     link.removeAttribute('title');
-    if (link.dataset.resource !== 'github') link.querySelector('.resource-status').hidden = true;
   });
   const dialog = document.getElementById('figure-dialog');
   const image = document.getElementById('enlarged-figure');

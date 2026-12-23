@@ -5,7 +5,7 @@
 Kaimin Mao, Haitian Zhang, Mohan Liu and Addison Lin Wang
 EmPACT Lab, Nanyang Technological University, Singapore · ICLR 2027
 
-[Project website](https://stephenmao0927.github.io/d2avn/) · [EmPACT Lab](https://empactlab.github.io/EmPACT-Lab/)
+[Project website](https://stephenmao0927.github.io/d2avn/) · [arXiv:2612.30171](https://arxiv.org/abs/2612.30171) · [EmPACT Lab](https://empactlab.github.io/EmPACT-Lab/)
 
 This repository contains the project website, introduction video and figures. D2AVN estimates where the target sound arrives from, then uses depth and motion history to decide where the agent should move.
 
